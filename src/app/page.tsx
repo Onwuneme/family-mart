@@ -2,33 +2,23 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import {
   business,
   categories,
-  products,
   promotions,
   services,
-  testimonials,
   stats,
   instagramPosts,
 } from '@/data/familyMart';
 import AnimatedSection from '@/components/AnimatedSection';
 import CountUp from '@/components/CountUp';
-import ProductCard from '@/components/ProductCard';
 import CategoryCard from '@/components/CategoryCard';
-import TestimonialCard from '@/components/TestimonialCard';
+import TestimonialCarousel from '@/components/TestimonialCarousel';
 import OfferCard from '@/components/OfferCard';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: { opacity: 1, scale: 1 },
-};
+import Hero from '@/components/Hero';
+import CategoryNav from '@/components/CategoryNav';
+import FloatingCart from '@/components/FloatingCart';
+import PageIntro from '@/components/PageIntro';
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState(0);
@@ -42,104 +32,20 @@ export default function Home() {
 
   return (
     <>
+      <PageIntro />
+      <FloatingCart />
+
       {/* HERO */}
-      <section className="relative min-h-[90vh] overflow-hidden text-white">
-        <video
-          src="/videos/bg-hero-main.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30" />
+      <Hero />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 flex items-center min-h-[90vh]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              transition={{ staggerChildren: 0.1, delayChildren: 0.2 }}
-            >
-              <motion.p variants={fadeUp} className="inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-sm">
-                {business.name.toUpperCase()}
-              </motion.p>
-
-              <motion.h1 variants={fadeUp} className="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] tracking-tight">
-                Your everyday shopping,{' '}
-                <span className="text-accent">elevated.</span>
-              </motion.h1>
-
-              <motion.p variants={fadeUp} className="mt-6 max-w-xl text-lg text-gray-200 leading-relaxed">
-                Quality products and everyday essentials thoughtfully curated
-                for your home. Browse categories and visit our store for
-                friendly service and reliable stock.
-              </motion.p>
-
-              <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="#products"
-                  className="inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 hover:shadow-xl"
-                  style={{ backgroundColor: business.colors.primary }}
-                >
-                  Shop With Us
-                </a>
-                <a
-                  href={business.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
-                >
-                  Visit Our Instagram
-                </a>
-              </motion.div>
-
-              <motion.div variants={fadeUp} className="mt-10 flex gap-8 text-sm text-gray-300">
-                {business.phone && (
-                  <div>
-                    <strong className="text-white">Phone</strong>
-                    <div>{business.phone}</div>
-                  </div>
-                )}
-                {business.address && (
-                  <div>
-                    <strong className="text-white">Address</strong>
-                    <div>{business.address}</div>
-                  </div>
-                )}
-              </motion.div>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              transition={{ delay: 0.4, duration: 0.7 }}
-              variants={scaleIn}
-              className="hidden lg:block"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                <Image
-                  src="/images/happy-customer.jpg"
-                  alt="Happy customer"
-                  width={600}
-                  height={500}
-                  className="h-[420px] w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK CATEGORIES */}
+      {/* QUICK CATEGORIES - shown above CategoryNav for visual variety */}
       <section className="border-b border-gray-100 bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-2xl mx-auto">
-              <p className="text-sm uppercase tracking-widest text-primary font-medium">Shop by category</p>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Fresh Finds For Every Aisle</h2>
-              <p className="mt-4 text-gray-600">From farm-fresh produce to household essentials, find everything you need under one roof.</p>
+              <p className="text-sm uppercase tracking-widest text-primary font-medium">Explore</p>
+              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Shop by Category</h2>
+              <p className="mt-4 text-gray-600">Discover our wide range of premium products across every aisle.</p>
             </div>
           </AnimatedSection>
 
@@ -150,6 +56,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* INTERACTIVE CATEGORY NAVIGATION */}
+      <CategoryNav />
 
       {/* ABOUT / WHY CHOOSE US */}
       <section id="about" className="relative overflow-hidden bg-gray-50 py-16 md:py-24">
@@ -240,38 +149,6 @@ export default function Home() {
               </div>
             </div>
           </AnimatedSection>
-        </div>
-      </section>
-
-      {/* FEATURED PRODUCTS */}
-      <section id="products" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm uppercase tracking-widest text-primary font-medium">Fresh picks</p>
-                <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">Featured Products</h2>
-              </div>
-              <div className="hidden sm:block text-sm text-gray-600">
-                Visit the store for in-person pricing
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {products.map((p, i) => (
-              <ProductCard
-                key={p.id}
-                name={p.name}
-                category={p.category}
-                price={p.price}
-                image={p.image}
-                badge={p.badge}
-                rating={p.rating}
-                index={i}
-              />
-            ))}
-          </div>
         </div>
       </section>
 
@@ -448,30 +325,7 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section id="testimonials" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center max-w-2xl mx-auto">
-              <p className="text-sm uppercase tracking-widest text-primary font-medium">Testimonials</p>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">What Our Customers Say</h2>
-            </div>
-          </AnimatedSection>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {testimonials.map((t, i) => (
-              <TestimonialCard
-                key={t.id}
-                name={t.name}
-                role={t.role}
-                text={t.text}
-                avatar={t.avatar}
-                rating={t.rating}
-                index={i}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <TestimonialCarousel />
 
       {/* STATISTICS */}
       <section className="bg-primary text-white py-16 md:py-24">
