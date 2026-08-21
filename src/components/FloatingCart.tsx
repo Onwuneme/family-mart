@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { business } from '@/data/familyMart';
 
 export default function FloatingCart() {
   const [isVisible, setIsVisible] = useState(false);
@@ -43,7 +44,7 @@ export default function FloatingCart() {
 
           <motion.button
             className="relative flex h-14 w-14 items-center justify-center rounded-full text-white shadow-xl"
-            style={{ backgroundColor: '#0b6e4f' }}
+            style={{ backgroundColor: business.colors.primary }}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Shopping cart"

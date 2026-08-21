@@ -5,6 +5,7 @@ import { business } from '@/data/familyMart';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import MobileMenu from '@/components/MobileMenu';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -43,6 +44,7 @@ const footerLinks = [
   { label: 'About Us', href: '#about' },
   { label: 'Products', href: '#products' },
   { label: 'Offers', href: '#offers' },
+  { label: 'Testimonials', href: '#testimonials' },
   { label: 'Contact', href: '#contact' },
   { label: 'Instagram', href: business.instagram, external: true },
 ];
@@ -66,6 +68,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-gray-900">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
         <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/80 backdrop-blur-md">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
@@ -82,6 +91,7 @@ export default function RootLayout({
                 <a href="#about" className="transition hover:text-gray-900">About</a>
                 <a href="#products" className="transition hover:text-gray-900">Products</a>
                 <a href="#offers" className="transition hover:text-gray-900">Offers</a>
+                <a href="#testimonials" className="transition hover:text-gray-900">Testimonials</a>
                 <a href={business.instagram} target="_blank" rel="noreferrer" className="transition hover:text-gray-900">Instagram</a>
                 <a href="#contact" className="transition hover:text-gray-900">Contact</a>
               </nav>
@@ -94,28 +104,11 @@ export default function RootLayout({
                   Shop With Us
                 </a>
               </div>
-              <div className="md:hidden">
-                <button aria-label="Open menu" className="rounded-lg p-2 transition hover:bg-gray-100">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    fill="none"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  </svg>
-                </button>
-              </div>
+              <MobileMenu />
             </div>
           </div>
         </header>
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <footer className="border-t border-gray-100 bg-gray-50">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
@@ -143,24 +136,6 @@ export default function RootLayout({
                       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                       <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
                       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                    </svg>
-                  </a>
-                  <a
-                    href="#"
-                    aria-label="Facebook"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition hover:text-primary hover:shadow-md"
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="#"
-                    aria-label="Twitter"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition hover:text-primary hover:shadow-md"
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
                     </svg>
                   </a>
                 </div>

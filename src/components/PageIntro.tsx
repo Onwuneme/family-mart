@@ -12,8 +12,8 @@ export default function PageIntro() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setExiting(true);
-      setTimeout(() => setLoading(false), 800);
-    }, 1800);
+      setTimeout(() => setLoading(false), 600);
+    }, 1200);
 
     return () => clearTimeout(timer);
   }, []);

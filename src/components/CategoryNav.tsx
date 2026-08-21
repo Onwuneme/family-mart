@@ -13,11 +13,11 @@ export default function CategoryNav() {
     ? products
     : products.filter((p) => {
         const cat = categories.find((c) => c.id === activeCategory);
-        return cat && p.category.toLowerCase().includes(cat.name.toLowerCase().split(' ')[0]);
+        return cat && p.category.toLowerCase() === cat.name.toLowerCase();
       });
 
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section id="products" className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -32,11 +32,22 @@ export default function CategoryNav() {
         </motion.div>
 
         <div className="mt-10 relative">
-          <div
-            ref={scrollRef}
-            className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => scrollRef.current?.scrollBy({ left: -200, behavior: 'smooth' })}
+              className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-primary hover:text-primary"
+              aria-label="Scroll categories left"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <div
+              ref={scrollRef}
+              className="flex-1 flex gap-3 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
             <button
               onClick={() => setActiveCategory('all')}
               className={`snap-start shrink-0 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
@@ -61,12 +72,20 @@ export default function CategoryNav() {
               </button>
             ))}
           </div>
+
+          <button
+            onClick={() => scrollRef.current?.scrollBy({ left: 200, behavior: 'smooth' })}
+            className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition hover:border-primary hover:text-primary"
+            aria-label="Scroll categories right"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+          </div>
         </div>
 
-        <motion.div
-          layout
-          className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
-        >
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {filteredProducts.map((p, i) => (
             <ProductCard
               key={p.id}
@@ -79,7 +98,7 @@ export default function CategoryNav() {
               index={i}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

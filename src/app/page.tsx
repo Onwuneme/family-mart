@@ -12,7 +12,6 @@ import {
 } from '@/data/familyMart';
 import AnimatedSection from '@/components/AnimatedSection';
 import CountUp from '@/components/CountUp';
-import CategoryCard from '@/components/CategoryCard';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 import OfferCard from '@/components/OfferCard';
 import Hero from '@/components/Hero';
@@ -26,7 +25,7 @@ export default function Home() {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveCategory((prev) => (prev + 1) % categories.length);
-    }, 3000);
+    }, 5000);
     return () => clearInterval(interval);
   }, []);
 
@@ -38,30 +37,11 @@ export default function Home() {
       {/* HERO */}
       <Hero />
 
-      {/* QUICK CATEGORIES - shown above CategoryNav for visual variety */}
-      <section className="border-b border-gray-100 bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="text-center max-w-2xl mx-auto">
-              <p className="text-sm uppercase tracking-widest text-primary font-medium">Explore</p>
-              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Shop by Category</h2>
-              <p className="mt-4 text-gray-600">Discover our wide range of premium products across every aisle.</p>
-            </div>
-          </AnimatedSection>
-
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
-            {categories.map((c, i) => (
-              <CategoryCard key={c.id} name={c.name} description={c.description} image={c.image} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* INTERACTIVE CATEGORY NAVIGATION */}
-      <CategoryNav />
+      {/* <CategoryNav /> */}
 
       {/* ABOUT / WHY CHOOSE US */}
-      <section id="about" className="relative overflow-hidden bg-gray-50 py-16 md:py-24">
+      <section id="about" className="relative overflow-hidden bg-gray-50 py-12 md:py-20">
         <video
           src="/videos/bg-cart.mp4"
           autoPlay
@@ -155,7 +135,7 @@ export default function Home() {
       {/* SPECIAL OFFERS */}
       <section
         id="offers"
-        className="bg-gradient-to-b from-white to-gray-50 py-16 md:py-24"
+        className="bg-gradient-to-b from-white to-gray-50 py-12 md:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
@@ -182,7 +162,7 @@ export default function Home() {
       </section>
 
       {/* SUPERMARKET EXPERIENCE */}
-      <section className="relative py-16 md:py-24 bg-gray-900 text-white overflow-hidden">
+      <section className="relative py-12 md:py-20 bg-gray-900 text-white overflow-hidden">
         <video
           src="/videos/4081583-hd_1080_1920_30fps.mp4"
           autoPlay
@@ -269,7 +249,7 @@ export default function Home() {
       </section>
 
       {/* PROMOTIONAL BANNER */}
-      <section className="relative py-20 md:py-28 bg-white overflow-hidden">
+      <section className="relative py-16 md:py-24 bg-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
           <AnimatedSection>
@@ -296,7 +276,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="bg-gray-50 py-16 md:py-24">
+      <section className="bg-gray-50 py-12 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="text-center max-w-2xl mx-auto">
@@ -328,7 +308,7 @@ export default function Home() {
       <TestimonialCarousel />
 
       {/* STATISTICS */}
-      <section className="bg-primary text-white py-16 md:py-24">
+      <section className="bg-primary text-white py-12 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {stats.map((stat, i) => (
@@ -348,7 +328,7 @@ export default function Home() {
       </section>
 
       {/* INSTAGRAM */}
-      <section id="instagram" className="py-16 md:py-24 bg-white">
+      <section id="instagram" className="py-12 md:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="flex items-center justify-between">
@@ -405,7 +385,7 @@ export default function Home() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="bg-gray-50 py-16 md:py-24">
+      <section className="bg-gray-50 py-12 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
           <AnimatedSection>
             <p className="text-sm uppercase tracking-widest text-primary font-medium">Stay updated</p>
@@ -438,7 +418,7 @@ export default function Home() {
       </section>
 
       {/* CTA SECTION */}
-      <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+      <section className="relative py-12 md:py-20 bg-white overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
           <AnimatedSection>
@@ -470,7 +450,7 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="py-16 md:py-24 bg-gray-50">
+      <section id="contact" className="py-12 md:py-20 bg-gray-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
           <AnimatedSection>
             <div>

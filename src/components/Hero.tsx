@@ -4,16 +4,6 @@ import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { business } from '@/data/familyMart';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.96 },
-  visible: { opacity: 1, scale: 1 },
-};
-
 export default function Hero() {
   const { scrollY } = useScroll();
   const yParallax = useTransform(scrollY, [0, 600], [0, -80]);
@@ -33,20 +23,25 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-      <motion.div
-        className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center min-h-[100vh]"
-        initial="hidden"
-        animate="visible"
-        transition={{ staggerChildren: 0.12, delayChildren: 0.3 }}
-      >
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center min-h-[100vh]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full py-20">
           <div>
-            <motion.p variants={fadeUp} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-md border border-white/10">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-md border border-white/10"
+            >
               <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
               {business.name.toUpperCase()}
             </motion.p>
 
-            <motion.h1 variants={fadeUp} className="mt-8 text-5xl sm:text-6xl md:text-7xl font-extrabold leading-[1.05] tracking-tight">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="mt-8 text-5xl sm:text-6xl md:text-7xl font-extrabold leading-[1.05] tracking-tight"
+            >
               Your everyday shopping,{' '}
               <span className="relative inline-block">
                 <span className="text-accent">elevated.</span>
@@ -59,13 +54,23 @@ export default function Hero() {
               </span>
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="mt-8 max-w-xl text-lg text-gray-200 leading-relaxed">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="mt-8 max-w-xl text-lg text-gray-200 leading-relaxed"
+            >
               Quality products and everyday essentials thoughtfully curated
               for your home. Browse categories and visit our store for
               friendly service and reliable stock.
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="mt-10 flex flex-wrap gap-4"
+            >
               <motion.a
                 href="#products"
                 className="group relative inline-flex items-center rounded-full px-8 py-4 text-sm font-semibold text-white shadow-2xl transition-all duration-300 hover:shadow-accent/20"
@@ -95,7 +100,12 @@ export default function Hero() {
               </motion.a>
             </motion.div>
 
-            <motion.div variants={fadeUp} className="mt-12 flex gap-8 text-sm text-gray-300">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              className="mt-12 flex gap-8 text-sm text-gray-300"
+            >
               {business.phone && (
                 <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 backdrop-blur-sm">
@@ -127,10 +137,9 @@ export default function Hero() {
           </div>
 
           <motion.div
-            initial="hidden"
-            animate="visible"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            variants={scaleIn}
             className="hidden lg:block"
           >
             <div className="relative">
@@ -167,7 +176,7 @@ export default function Hero() {
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
 
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
