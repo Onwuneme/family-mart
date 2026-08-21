@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-export const metadata = {
+export const metadata:Metadata = {
   title: `${business.name} | Your Trusted Supermarket`,
   description:
     'Quality products. Everyday essentials. Convenient shopping in Nigeria.',
