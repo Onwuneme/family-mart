@@ -2,8 +2,23 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
-import { business, categories, products, promotions, instagramPosts } from '@/data/familyMart';
+import { motion } from 'framer-motion';
+import {
+  business,
+  categories,
+  products,
+  promotions,
+  services,
+  testimonials,
+  stats,
+  instagramPosts,
+} from '@/data/familyMart';
+import AnimatedSection from '@/components/AnimatedSection';
+import CountUp from '@/components/CountUp';
+import ProductCard from '@/components/ProductCard';
+import CategoryCard from '@/components/CategoryCard';
+import TestimonialCard from '@/components/TestimonialCard';
+import OfferCard from '@/components/OfferCard';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -15,26 +30,6 @@ const scaleIn = {
   visible: { opacity: 1, scale: 1 },
 };
 
-function AnimatedSection({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      transition={{ duration: 0.6, delay }}
-      variants={fadeUp}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-import React from 'react';
-
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState(0);
 
@@ -42,12 +37,12 @@ export default function Home() {
     const interval = setInterval(() => {
       setActiveCategory((prev) => (prev + 1) % categories.length);
     }, 3000);
-
     return () => clearInterval(interval);
   }, []);
 
   return (
     <>
+      {/* HERO */}
       <section className="relative min-h-[90vh] overflow-hidden text-white">
         <video
           src="/videos/bg-hero-main.mp4"
@@ -137,54 +132,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-gray-100 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="flex flex-wrap justify-center gap-8">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-primary">
-                    <path d="M3 7h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-gray-900">Quality Products</div>
-                  <div className="text-sm text-gray-500">Carefully selected items</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-primary">
-                    <path d="M12 6v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-gray-900">Everyday Essentials</div>
-                  <div className="text-sm text-gray-500">Staples for home & kitchen</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-primary">
-                    <path d="M4 12h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
-                </div>
-                <div>
-                  <div className="text-sm font-semibold text-gray-900">Convenient Shopping</div>
-                  <div className="text-sm text-gray-500">Simple, friendly service</div>
-                </div>
-              </div>
+      {/* QUICK CATEGORIES */}
+      <section className="border-b border-gray-100 bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection>
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-sm uppercase tracking-widest text-primary font-medium">Shop by category</p>
+              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Fresh Finds For Every Aisle</h2>
+              <p className="mt-4 text-gray-600">From farm-fresh produce to household essentials, find everything you need under one roof.</p>
             </div>
-            <div className="text-sm text-gray-600">
-              Follow us on Instagram:{' '}
-              <a href={business.instagram} className="font-medium text-primary transition hover:text-primary/80">
-                @familymart_ng
-              </a>
-            </div>
+          </AnimatedSection>
+
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+            {categories.map((c, i) => (
+              <CategoryCard key={c.id} name={c.name} description={c.description} image={c.image} index={i} />
+            ))}
           </div>
         </div>
       </section>
 
+      {/* ABOUT / WHY CHOOSE US */}
       <section id="about" className="relative overflow-hidden bg-gray-50 py-16 md:py-24">
         <video
           src="/videos/bg-cart.mp4"
@@ -209,6 +176,24 @@ export default function Home() {
               to customers. Browse our selection of groceries, beverages,
               snacks, personal care products and more.
             </p>
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { title: 'Fresh Products', desc: 'Sourced daily for maximum freshness' },
+                { title: 'Quality Guaranteed', desc: 'Only the best brands and produce' },
+                { title: 'Affordable Prices', desc: 'Great value for every budget' },
+                { title: 'Trusted Service', desc: 'Friendly staff you can rely on' },
+              ].map((item) => (
+                <div key={item.title} className="flex gap-3">
+                  <div className="mt-1 h-2 w-2 rounded-full bg-accent" />
+                  <div>
+                    <div className="font-semibold text-gray-900">{item.title}</div>
+                    <div className="text-sm text-gray-600">{item.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
             <div className="mt-8">
               <a
                 href="#products"
@@ -258,56 +243,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FEATURED PRODUCTS */}
       <section id="products" className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm uppercase tracking-widest text-primary font-medium">Browse</p>
-                <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">Product Categories</h2>
-              </div>
-              <a href="#products" className="hidden sm:inline-flex text-sm font-medium text-gray-600 transition hover:text-gray-900">
-                See all
-              </a>
-            </div>
-          </AnimatedSection>
-
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {categories.map((c, i) => (
-              <AnimatedSection key={c.id} delay={i * 0.05}>
-                <div className="group relative h-[280px] overflow-hidden rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
-                  <Image
-                    src={c.image}
-                    alt={c.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <span className="rounded-full bg-white/90 backdrop-blur-sm px-3 py-1 text-xs font-semibold text-gray-800 shadow-sm">
-                      Family Mart
-                    </span>
-                  </div>
-                  <div className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-gray-900 shadow-sm transition-all duration-300 group-hover:bg-accent group-hover:rotate-45">
-                    <span className="text-lg">↗</span>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <h3 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-md">
-                      {c.name}
-                    </h3>
-                    <p className="mt-2 max-w-[90%] text-sm leading-relaxed text-gray-200">
-                      {c.description}
-                    </p>
-                    <div className="mt-4 h-[2px] w-0 bg-accent transition-all duration-500 group-hover:w-full" />
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="featured" className="bg-gray-50 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
             <div className="flex items-center justify-between">
@@ -321,75 +258,233 @@ export default function Home() {
             </div>
           </AnimatedSection>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {products.map((p, i) => (
-              <AnimatedSection key={p.id} delay={i * 0.05}>
-                <article className="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition border border-gray-100">
-                  <div className="h-44 w-full rounded-xl overflow-hidden flex items-center justify-center bg-white">
-                    <Image
-                      src={p.image}
-                      alt={p.name}
-                      width={400}
-                      height={240}
-                      className="object-contain"
-                    />
-                  </div>
-                  <h3 className="mt-4 font-semibold text-gray-900">{p.name}</h3>
-                  <p className="text-sm text-gray-500">{p.category}</p>
-                  <div className="mt-3">
-                    {p.price ? (
-                      <div className="font-semibold text-primary">₦{p.price}</div>
-                    ) : (
-                      <div className="text-sm text-gray-500">View in store</div>
-                    )}
-                  </div>
-                  <div className="mt-4">
-                    <a
-                      className="inline-block rounded-full border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-primary hover:text-primary"
-                      href="#contact"
-                    >
-                      Contact
-                    </a>
-                  </div>
-                </article>
-              </AnimatedSection>
+              <ProductCard
+                key={p.id}
+                name={p.name}
+                category={p.category}
+                price={p.price}
+                image={p.image}
+                badge={p.badge}
+                rating={p.rating}
+                index={i}
+              />
             ))}
           </div>
         </div>
       </section>
 
+      {/* SPECIAL OFFERS */}
       <section
         id="offers"
         className="bg-gradient-to-b from-white to-gray-50 py-16 md:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
-            <div>
+            <div className="text-center max-w-2xl mx-auto">
               <p className="text-sm uppercase tracking-widest text-primary font-medium">Limited time</p>
-              <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">Special Offers</h2>
+              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Special Offers</h2>
+              <p className="mt-4 text-gray-600">Don&apos;t miss out on these incredible deals available for a limited time only.</p>
             </div>
           </AnimatedSection>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {promotions.map((promo, i) => (
-              <AnimatedSection key={promo.id} delay={i * 0.05}>
-                <div className="rounded-2xl overflow-hidden shadow-sm bg-white p-5 border border-gray-100 hover:shadow-md transition">
-                  <div className="flex gap-4">
-                    <div className="w-32 h-24 flex-shrink-0 rounded-xl overflow-hidden">
-                      <Image
-                        src={promo.image}
-                        alt={promo.title}
-                        width={160}
-                        height={120}
-                        className="object-cover w-full h-full"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900">{promo.title}</h3>
-                      <p className="text-sm text-gray-600 mt-2">
-                        {promo.description}
-                      </p>
-                    </div>
+              <OfferCard
+                key={promo.id}
+                title={promo.title}
+                description={promo.description}
+                image={promo.image}
+                badge={promo.badge}
+                index={i}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SUPERMARKET EXPERIENCE */}
+      <section className="relative py-16 md:py-24 bg-gray-900 text-white overflow-hidden">
+        <video
+          src="/videos/4081583-hd_1080_1920_30fps.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-900/90 to-gray-900/70" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <AnimatedSection>
+            <p className="text-sm uppercase tracking-widest text-accent font-medium">The Experience</p>
+            <h2 className="mt-3 text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+              More Than Just A <span className="text-accent">Supermarket</span>
+            </h2>
+            <p className="mt-6 text-gray-300 leading-relaxed text-lg">
+              Step into Family Mart and discover a world of quality, variety, and value.
+              From the moment you walk in, our clean, organized aisles and friendly staff
+              make shopping a pleasure, not a chore.
+            </p>
+            <div className="mt-8 grid grid-cols-2 gap-4">
+              {[
+                'Clean & Organized Aisles',
+                'Friendly Staff',
+                'Fresh Daily Deliveries',
+                'Convenient Checkout',
+              ].map((feature) => (
+                <div key={feature} className="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span className="text-sm font-medium text-gray-200">{feature}</span>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.1}>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-4">
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/category-groceries.jpg"
+                    alt="Store interior"
+                    width={300}
+                    height={200}
+                    className="w-full h-40 object-cover"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/category-beverages.jpg"
+                    alt="Beverages section"
+                    width={300}
+                    height={200}
+                    className="w-full h-40 object-cover"
+                  />
+                </div>
+              </div>
+              <div className="space-y-4 pt-8">
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/category-snacks.jpg"
+                    alt="Snacks aisle"
+                    width={300}
+                    height={200}
+                    className="w-full h-40 object-cover"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/happy-customer.jpg"
+                    alt="Happy shopper"
+                    width={300}
+                    height={200}
+                    className="w-full h-40 object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* PROMOTIONAL BANNER */}
+      <section className="relative py-20 md:py-28 bg-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5" />
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+          <AnimatedSection>
+            <p className="text-sm uppercase tracking-widest text-primary font-medium">Family Mart Promise</p>
+            <h2 className="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+              Everything You Need.{' '}
+              <span className="text-accent">All in One Place.</span>
+            </h2>
+            <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              From fresh produce to household essentials, we&apos;ve got your daily shopping covered
+              with quality you can trust and prices you&apos;ll love.
+            </p>
+            <div className="mt-10">
+              <a
+                href="#products"
+                className="inline-flex items-center rounded-full px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 hover:shadow-xl"
+                style={{ backgroundColor: business.colors.primary }}
+              >
+                Start Shopping
+              </a>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-gray-50 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection>
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-sm uppercase tracking-widest text-primary font-medium">What we offer</p>
+              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Services Built For You</h2>
+              <p className="mt-4 text-gray-600">We make shopping convenient, enjoyable, and accessible for everyone.</p>
+            </div>
+          </AnimatedSection>
+
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service, i) => (
+              <AnimatedSection key={service.id} delay={i * 0.05}>
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={service.icon} />
+                    </svg>
+                  </div>
+                  <h3 className="mt-4 font-semibold text-gray-900">{service.title}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{service.description}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section id="testimonials" className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection>
+            <div className="text-center max-w-2xl mx-auto">
+              <p className="text-sm uppercase tracking-widest text-primary font-medium">Testimonials</p>
+              <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">What Our Customers Say</h2>
+            </div>
+          </AnimatedSection>
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {testimonials.map((t, i) => (
+              <TestimonialCard
+                key={t.id}
+                name={t.name}
+                role={t.role}
+                text={t.text}
+                avatar={t.avatar}
+                rating={t.rating}
+                index={i}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STATISTICS */}
+      <section className="bg-primary text-white py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {stats.map((stat, i) => (
+              <AnimatedSection key={stat.id} delay={i * 0.1}>
+                <div>
+                  <div className="text-4xl md:text-5xl font-extrabold text-accent">
+                    <CountUp end={stat.value} suffix={stat.suffix} />
+                  </div>
+                  <div className="mt-2 text-sm md:text-base text-white/80 font-medium">
+                    {stat.label}
                   </div>
                 </div>
               </AnimatedSection>
@@ -398,6 +493,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* INSTAGRAM */}
       <section id="instagram" className="py-16 md:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
@@ -454,6 +550,72 @@ export default function Home() {
         </div>
       </section>
 
+      {/* NEWSLETTER */}
+      <section className="bg-gray-50 py-16 md:py-24">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+          <AnimatedSection>
+            <p className="text-sm uppercase tracking-widest text-primary font-medium">Stay updated</p>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight">Get The Best Deals Before Everyone Else</h2>
+            <p className="mt-4 text-gray-600">Subscribe to our newsletter and never miss a promotion, new arrival, or exclusive offer.</p>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.1}>
+            <form
+              className="mt-8 flex flex-col sm:flex-row gap-3"
+              onSubmit={(e) => e.preventDefault()}
+            >
+              <input
+                type="email"
+                required
+                placeholder="Enter your email address"
+                className="flex-1 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm text-gray-900 placeholder:text-gray-400 shadow-sm transition focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+              />
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 hover:shadow-xl"
+                style={{ backgroundColor: business.colors.primary }}
+              >
+                Subscribe
+              </button>
+            </form>
+            <p className="mt-3 text-xs text-gray-500">No spam, only the good stuff. Unsubscribe anytime.</p>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* CTA SECTION */}
+      <section className="relative py-16 md:py-24 bg-white overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+          <AnimatedSection>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight">
+              Your Everyday Shopping,{' '}
+              <span className="text-accent">Made Better.</span>
+            </h2>
+            <p className="mt-6 text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+              Join thousands of happy customers who trust Family Mart for quality,
+              value, and convenience. Visit us today and experience the difference.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <a
+                href="#products"
+                className="inline-flex items-center rounded-full px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 hover:shadow-xl"
+                style={{ backgroundColor: business.colors.primary }}
+              >
+                Shop Now
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center rounded-full border border-gray-200 px-8 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-primary hover:text-primary"
+              >
+                Contact Us
+              </a>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* CONTACT */}
       <section id="contact" className="py-16 md:py-24 bg-gray-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
           <AnimatedSection>
